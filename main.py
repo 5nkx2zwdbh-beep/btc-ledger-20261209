@@ -23,6 +23,7 @@ Deterministic, standard library only, no network, no clock.
 """
 
 import json
+import math
 import sys
 
 ASSETS = ("ETH", "SOL", "RAY")
@@ -173,7 +174,7 @@ def main():
             out.write('{"action":"hold"}\n')
             out.flush()
             continue
-        if asset not in ASSETS or close <= 0:
+        if asset not in ASSETS or not math.isfinite(close) or close <= 0:
             out.write('{"action":"hold"}\n')
             out.flush()
             continue
